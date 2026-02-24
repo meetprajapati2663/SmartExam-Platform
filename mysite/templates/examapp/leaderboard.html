@@ -1,0 +1,92 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="leaderboard-page">
+
+    <h2 class="title">🏆 {{ course.title }} Leaderboard</h2>
+
+    {% if results.exists %}
+
+        <div class="leaderboard-container">
+
+            {% for result in results %}
+            <div class="leaderboard-row">
+
+                <div class="rank">
+                    {% if forloop.counter == 1 %} 🥇
+                    {% elif forloop.counter == 2 %} 🥈
+                    {% elif forloop.counter == 3 %} 🥉
+                    {% else %} #{{ forloop.counter }}
+                    {% endif %}
+                </div>
+
+                <div class="student">
+                    <h3>{{ result.student.username }}</h3>
+                    <p>
+                        Score: {{ result.score }} / {{ result.total }}
+                        ({{ result.percentage|floatformat:1 }}%)
+                    </p>
+                </div>
+
+                <div class="trophy">🏆</div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <div class="empty-box">
+            <h3>No Results Yet</h3>
+            <p>No student has completed this exam.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<style>
+.leaderboard-page{
+    padding:60px 8%;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+.title{
+    margin-bottom:40px;
+}
+
+.leaderboard-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.leaderboard-row:hover{
+    transform:translateY(-5px);
+}
+
+.rank{
+    font-size:24px;
+    width:70px;
+}
+
+.trophy{
+    font-size:28px;
+}
+
+.empty-box{
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:15px;
+}
+</style>
+
+{% endblock %}

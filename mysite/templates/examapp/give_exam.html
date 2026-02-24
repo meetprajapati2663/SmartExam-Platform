@@ -1,0 +1,71 @@
+{% extends 'examapp/base.html' %}
+{% block content %}
+
+<div class="exam-container">
+
+<h2>{{ course.title }}</h2>
+
+<div id="timer">05:00</div>
+
+<form method="POST" id="examForm">
+{% csrf_token %}
+
+{% for q in questions %}
+<div class="question-box">
+<p>{{ forloop.counter }}. {{ q.question }}</p>
+
+<label><input type="radio" name="{{ q.id }}" value="1"> {{ q.option1 }}</label>
+<label><input type="radio" name="{{ q.id }}" value="2"> {{ q.option2 }}</label>
+<label><input type="radio" name="{{ q.id }}" value="3"> {{ q.option3 }}</label>
+<label><input type="radio" name="{{ q.id }}" value="4"> {{ q.option4 }}</label>
+</div>
+{% endfor %}
+
+<button class="btn-main">Submit Exam</button>
+
+</form>
+
+<audio id="startBell" src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"></audio>
+<audio id="endBell" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+
+</div>
+
+<script>
+
+let time = 300; // 5 minutes
+let timerDisplay = document.getElementById("timer");
+let form = document.getElementById("examForm");
+
+document.getElementById("startBell").play();
+
+let countdown = setInterval(function(){
+let minutes = Math.floor(time/60);
+let seconds = time%60;
+timerDisplay.innerHTML = minutes + ":" + (seconds<10?"0":"")+seconds;
+
+if(time <= 0){
+clearInterval(countdown);
+document.getElementById("endBell").play();
+alert("Time Up! Exam Submitted");
+form.submit();
+}
+time--;
+},1000);
+
+
+// disable back
+history.pushState(null,null,location.href);
+window.onpopstate = function(){ history.go(1); };
+
+// tab switch detection
+document.addEventListener("visibilitychange", function(){
+if(document.hidden){
+document.getElementById("endBell").play();
+alert("Tab switch detected. Exam Submitted");
+form.submit();
+}
+});
+
+</script>
+
+{% endblock %}

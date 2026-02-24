@@ -1,0 +1,76 @@
+{% extends 'examapp/base.html' %}
+{% block content %}
+
+<div class="auth-wrapper">
+<div class="auth-card">
+
+<h2>Create Account</h2>
+
+<form method="POST" onsubmit="return checkPassword()">
+{% csrf_token %}
+
+<input type="text" name="full_name" placeholder="Full Name" required>
+<input type="text" name="username" placeholder="Username" required>
+<input type="email" name="email" placeholder="Email" required>
+
+<div class="password-box">
+<input type="password" id="pass1" name="password" placeholder="Password" onkeyup="strength()" required>
+<i class="fa fa-eye" onclick="togglePass('pass1')"></i>
+</div>
+
+<div id="strengthMsg"></div>
+
+<div class="password-box">
+<input type="password" id="pass2" name="confirm_password" placeholder="Confirm Password" required>
+<i class="fa fa-eye" onclick="togglePass('pass2')"></i>
+</div>
+
+<select name="role">
+<option value="student">Student</option>
+<option value="faculty">Faculty</option>
+</select>
+
+<button class="btn-primary">Register</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+function togglePass(id){
+let x=document.getElementById(id);
+x.type = x.type==="password"?"text":"password";
+}
+
+function checkPassword(){
+let p1=document.getElementById("pass1").value;
+let p2=document.getElementById("pass2").value;
+
+if(p1!==p2){
+alert("Passwords do not match");
+return false;
+}
+return true;
+}
+
+function strength(){
+let p=document.getElementById("pass1").value;
+let msg=document.getElementById("strengthMsg");
+
+if(p.length<6){
+msg.innerHTML="Weak Password";
+msg.style.color="red";
+}
+else if(p.match(/[A-Z]/)&&p.match(/[0-9]/)){
+msg.innerHTML="Strong Password";
+msg.style.color="green";
+}
+else{
+msg.innerHTML="Medium Password";
+msg.style.color="orange";
+}
+}
+</script>
+
+{% endblock %}

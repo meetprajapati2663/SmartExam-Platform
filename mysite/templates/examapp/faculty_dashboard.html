@@ -1,0 +1,101 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="faculty-container">
+
+    <h2 class="page-title">🎓 Faculty Control Panel</h2>
+
+    <div class="course-grid">
+
+        {% for course in courses %}
+        <div class="course-card">
+
+            <div class="card-header">
+                <div class="course-icon">📘</div>
+                <h3>{{ course.title }}</h3>
+                <p>⏱ {{ course.duration }} Minutes</p>
+            </div>
+
+            <div class="card-actions">
+                <a href="{% url 'edit_course' course.id %}" class="btn edit">✏ Edit Course</a>
+                <a href="{% url 'manage_questions' course.id %}" class="btn question">❓ Manage Questions</a>
+                <a href="{% url 'leaderboard' course.id %}" class="btn leaderboard">🏆 View Ranking</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="bottom-actions">
+        <a href="{% url 'add_course' %}" class="btn big green">➕ Add Course</a>
+        <a href="{% url 'add_question' %}" class="btn big red">➕ Add Question</a>
+    </div>
+
+</div>
+
+<style>
+.faculty-container{
+    padding:60px 8%;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.page-title{
+    color:white;
+    margin-bottom:40px;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.course-card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    transition:.4s;
+    color:white;
+}
+
+.course-card:hover{
+    transform:translateY(-8px);
+}
+
+.card-actions{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.btn{
+    padding:10px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+}
+
+.edit{ background:#3b82f6; }
+.question{ background:#9333ea; }
+.leaderboard{ background:#f59e0b; }
+
+.big{
+    padding:14px 28px;
+    font-size:16px;
+}
+
+.green{ background:#10b981; }
+.red{ background:#ef4444; }
+
+.bottom-actions{
+    margin-top:40px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="glass-card">
+
+        <h2 class="form-title">✏ Edit Course</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Course Title</label>
+                <input type="text" name="title" value="{{ course.title }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Duration (Minutes)</label>
+                <input type="number" name="duration" value="{{ course.duration }}" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                💾 Update Course
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

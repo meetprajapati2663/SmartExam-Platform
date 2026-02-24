@@ -1,0 +1,218 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="wrapper">
+
+    <h2>Manage Questions - {{ course.title }}</h2>
+
+    <!-- SUCCESS MESSAGE -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-msg">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for q in questions %}
+    <div class="card">
+
+        <div>
+            <h4>Q{{ forloop.counter }}. {{ q.question }}</h4>
+
+            <p class="{% if q.correct == 1 %}correct{% endif %}">1. {{ q.option1 }}</p>
+            <p class="{% if q.correct == 2 %}correct{% endif %}">2. {{ q.option2 }}</p>
+            <p class="{% if q.correct == 3 %}correct{% endif %}">3. {{ q.option3 }}</p>
+            <p class="{% if q.correct == 4 %}correct{% endif %}">4. {{ q.option4 }}</p>
+        </div>
+
+        <div class="btns">
+            <button class="edit-btn"
+                onclick="openEditModal(
+                    {{ q.id }},
+                    `{{ q.question|escapejs }}`,
+                    `{{ q.option1|escapejs }}`,
+                    `{{ q.option2|escapejs }}`,
+                    `{{ q.option3|escapejs }}`,
+                    `{{ q.option4|escapejs }}`,
+                    {{ q.correct }}
+                )">
+                Edit
+            </button>
+
+            <!-- DELETE FORM DIRECT (NO JS BUG) -->
+            <form method="POST"
+                  action="{% url 'delete_question' q.id %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn"
+                    onclick="return confirm('Are you sure you want to delete?')">
+                    Delete
+                </button>
+            </form>
+        </div>
+
+    </div>
+    {% empty %}
+        <p>No Questions Found</p>
+    {% endfor %}
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div id="editModal" class="modal">
+    <div class="modal-box">
+        <span onclick="closeEditModal()" class="close">×</span>
+        <h3>Edit Question</h3>
+
+        <form id="editForm" method="POST">
+            {% csrf_token %}
+            <textarea name="question" id="question" required></textarea>
+
+            <input type="text" name="option1" id="option1" required>
+            <input type="text" name="option2" id="option2" required>
+            <input type="text" name="option3" id="option3" required>
+            <input type="text" name="option4" id="option4" required>
+
+            <input type="number" name="correct" id="correct" min="1" max="4" required>
+
+            <button class="save-btn">Update</button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+function openEditModal(id, q, o1, o2, o3, o4, correct){
+    document.getElementById("editModal").style.display="flex";
+
+    document.getElementById("question").value=q;
+    document.getElementById("option1").value=o1;
+    document.getElementById("option2").value=o2;
+    document.getElementById("option3").value=o3;
+    document.getElementById("option4").value=o4;
+    document.getElementById("correct").value=correct;
+
+    document.getElementById("editForm").action=
+        "{% url 'edit_question' 0 %}".replace("0", id);
+}
+
+function closeEditModal(){
+    document.getElementById("editModal").style.display="none";
+}
+</script>
+
+
+<style>
+.wrapper{
+    width:80%;
+    margin:40px auto;
+    font-family:Arial, sans-serif;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:#10b981;
+    font-weight:bold;
+}
+
+.btns{
+    margin-top:10px;
+}
+
+.edit-btn{
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    margin-right:10px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:white;
+    padding:30px;
+    width:400px;
+    border-radius:10px;
+}
+
+.modal-box textarea,
+.modal-box input{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+
+.save-btn{
+    background:#6366f1;
+    color:white;
+    padding:8px;
+    border:none;
+    width:100%;
+}
+
+.success-msg{
+    background:#10b981;
+    color:white;
+    padding:10px;
+    border-radius:6px;
+    margin-bottom:15px;
+}
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    color: #111 !important;   /* 👈 FORCE DARK TEXT */
+}
+
+.card h4 {
+    color: #111 !important;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.card p {
+    color: #333 !important;
+    font-size: 15px;
+}
+.card h4 {
+    font-size: 20px;
+    color: #0f172a !important;
+}
+
+.correct {
+    background: #16a34a;
+    color: white !important;
+    padding: 8px;
+    border-radius: 8px;
+}
+</style>
+
+{% endblock %}

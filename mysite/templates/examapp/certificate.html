@@ -1,0 +1,126 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="certificate-wrapper">
+    <div class="certificate-box">
+
+        <h1 class="title">CERTIFICATE OF ACHIEVEMENT</h1>
+        <p class="subtitle">This Certificate is Proudly Presented To</p>
+
+        <h2 class="student-name">
+            {{ result.student.get_full_name|default:result.student.username }}
+        </h2>
+
+        {% if percentage >= 50 %}
+            <p class="subtitle">For Successfully Completing The Course</p>
+            <h3 class="course">{{ result.course.title }}</h3>
+            <h2 class="pass">Result: PASS ✅</h2>
+        {% else %}
+            <p class="subtitle">For Attempting The Course</p>
+            <h3 class="course">{{ result.course.title }}</h3>
+            <h2 class="fail">Result: FAIL ❌</h2>
+        {% endif %}
+
+        <div class="info-box">
+            <p><strong>Score:</strong> {{ result.score }}/{{ result.total }}</p>
+            <p><strong>Issued On:</strong> {{ issue_date|default:"" }}</p>
+            <p><strong>Certificate ID:</strong> {{ cert_id|default:"" }}</p>
+        </div>
+
+        <div class="signature">
+            <div>
+                ____________________<br>
+                Instructor
+            </div>
+            <div>
+                ____________________<br>
+                Director
+            </div>
+            
+        </div>
+<!-- Developer Credit -->
+<div class="developer-credit">
+    Developed By <span>Meet Prajapati</span>
+</div>
+    </div>
+</div>
+
+<style>
+.certificate-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f6f9;
+    font-family:'Georgia', serif;
+}
+
+.certificate-box{
+    background:white;
+    padding:60px;
+    border:10px solid #d4af37;
+    width:900px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+}
+
+.title{
+    font-size:40px;
+    color:#1e3a8a;
+    letter-spacing:2px;
+}
+
+.subtitle{
+    font-size:18px;
+    margin-top:15px;
+}
+
+.student-name{
+    font-size:32px;
+    margin:20px 0;
+    color:#7b1c1c;
+}
+
+.course{
+    font-size:22px;
+    margin:15px 0;
+}
+
+.pass{
+    color:green;
+    font-size:24px;
+}
+
+.fail{
+    color:red;
+    font-size:24px;
+}
+
+.info-box{
+    margin-top:30px;
+    font-size:16px;
+}
+
+.signature{
+    margin-top:50px;
+    display:flex;
+    justify-content:space-between;
+    padding:0 100px;
+}
+
+.developer-credit{
+    margin-top:40px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:#444;
+    font-style:italic;
+}
+
+.developer-credit span{
+    font-weight:bold;
+    color:#d4af37;
+    font-size:16px;
+}
+</style>
+
+{% endblock %}

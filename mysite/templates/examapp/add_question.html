@@ -1,0 +1,67 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="page-wrapper">
+
+    <div class="form-container large">
+
+        <div class="form-header">
+            <h2>📝 Add Question</h2>
+            <p>Add MCQ question for selected course</p>
+        </div>
+
+        <form method="POST" class="premium-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Select Course</label>
+                <select name="course">
+                    {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Question</label>
+                <textarea name="question" rows="3" required></textarea>
+            </div>
+
+            <div class="option-grid">
+
+                <div class="form-group">
+                    <label>Option 1</label>
+                    <input type="text" name="option1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 2</label>
+                    <input type="text" name="option2" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 3</label>
+                    <input type="text" name="option3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 4</label>
+                    <input type="text" name="option4" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Correct Option (1-4)</label>
+                <input type="number" name="correct" min="1" max="4" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Add Question</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

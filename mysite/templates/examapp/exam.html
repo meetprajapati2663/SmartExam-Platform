@@ -1,0 +1,242 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<div class="exam-container">
+
+    <div id="startScreen" style="text-align:center; margin-top:100px;">
+        <h2>Ready to Begin?</h2>
+        <button id="startExamBtn" class="start-btn">Start Exam</button>
+    </div>
+
+    <div id="examContent" style="display:none;">
+
+        <h2>
+            🍀 Best of Luck,
+            <span style="color:#4ade80; font-weight:600;">
+                {{ full_name }}
+            </span> !
+        </h2>
+
+        <div class="premium-timer">
+            <div class="timer-circle">
+                <svg>
+                    <circle cx="60" cy="60" r="54"></circle>
+                    <circle cx="60" cy="60" r="54" id="progressCircle"></circle>
+                </svg>
+                <div class="timer-text">
+                    <span id="timeText">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" id="examForm">
+            {% csrf_token %}
+
+            {% for q in questions %}
+            <div class="question-card">
+                <p><b>Q{{ forloop.counter }}.</b> {{ q.question }}</p>
+                <label><input type="radio" name="{{ q.id }}" value="1"> {{ q.option1 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="2"> {{ q.option2 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="3"> {{ q.option3 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="4"> {{ q.option4 }}</label>
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">Submit Exam</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.exam-container { padding:60px 8%; }
+.start-btn {
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#4da3ff;
+    color:white;
+    cursor:pointer;
+}
+.submit-btn {
+    margin-top:30px;
+    padding:12px 30px;
+    border-radius:30px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+}
+.question-card {
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.05);
+}
+.premium-timer { display:flex; justify-content:center; margin:30px 0; }
+.timer-circle { position:relative; width:120px; height:120px; }
+.timer-circle svg { width:120px; height:120px; transform:rotate(-90deg); }
+.timer-circle circle { fill:none; stroke-width:8; stroke-linecap:round; }
+.timer-circle circle:first-child { stroke:rgba(255,255,255,0.1); }
+#progressCircle { stroke:#4da3ff; stroke-dasharray:339; }
+.timer-text {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:600;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const startBtn = document.getElementById("startExamBtn");
+    const startScreen = document.getElementById("startScreen");
+    const examContent = document.getElementById("examContent");
+    const form = document.getElementById("examForm");
+    const progressCircle = document.getElementById("progressCircle");
+    const timeText = document.getElementById("timeText");
+
+    let totalDuration = {{ course.duration }} * 60;
+    let totalTime = totalDuration;
+    let tabSwitchCount = 0;
+    let countdown;
+    const circumference = 339;
+
+    let audioCtx;
+
+    function initAudio(){
+        if(!audioCtx){
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    /* 🔊 LOUD START BELL */
+    function playStartBell(){
+        initAudio();
+        for(let i=0;i<3;i++){
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type="square";
+            osc.frequency.value=900;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i*0.2);
+            osc.stop(audioCtx.currentTime + i*0.2 + 0.15);
+        }
+    }
+
+    /* 🔔 LOW END BELL */
+    function playEndBell(){
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type="sine";
+        osc.frequency.value=300;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1);
+    }
+
+    /* ⏳ LAST 10 SEC BEEP */
+    function playBeep(){
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type="triangle";
+        osc.frequency.value=700;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    /* START EXAM BUTTON */
+    startBtn.addEventListener("click", function(){
+
+        initAudio();
+        playStartBell();
+
+        startScreen.style.display="none";
+        examContent.style.display="block";
+
+        document.documentElement.requestFullscreen().catch(()=>{});
+
+        startTimer();
+    });
+
+    function startTimer(){
+        countdown = setInterval(function(){
+
+            let minutes = Math.floor(totalTime/60);
+            let seconds = totalTime%60;
+
+            timeText.innerHTML =
+                minutes + ":" + (seconds<10?"0":"") + seconds;
+
+            let progress = totalTime/totalDuration;
+            progressCircle.style.strokeDashoffset =
+                circumference - (progress*circumference);
+
+            if(totalTime <= 10 && totalTime > 0){
+                playBeep();
+            }
+
+            totalTime--;
+
+            if(totalTime < 0){
+                clearInterval(countdown);
+                playEndBell();
+                alert("Time Over! Exam Submitted.");
+                form.submit();
+            }
+
+        },1000);
+    }
+
+    /* SUBMIT SOUND */
+    form.addEventListener("submit", function(){
+        playEndBell();
+    });
+
+    /* SECURITY */
+
+    history.pushState(null,null,location.href);
+    window.onpopstate=function(){ history.go(1); };
+
+    window.addEventListener("beforeunload", function(e){
+        e.preventDefault(); e.returnValue="";
+    });
+
+    document.addEventListener("visibilitychange", function(){
+        if(document.hidden){
+            tabSwitchCount++;
+            if(tabSwitchCount>=2){
+                playEndBell();
+                alert("Tab switch detected. Exam Submitted.");
+                form.submit();
+            }
+        }
+    });
+
+    document.addEventListener("fullscreenchange", function(){
+        if(!document.fullscreenElement){
+            playEndBell();
+            form.submit();
+        }
+    });
+
+    document.addEventListener("contextmenu", e=>e.preventDefault());
+
+    document.addEventListener("keydown", function(e){
+        if(e.key==="F5" || e.key==="F12" ||
+           (e.ctrlKey && e.key==="r") ||
+           (e.ctrlKey && e.key==="u") ||
+           (e.ctrlKey && e.shiftKey && e.key==="I")){
+            e.preventDefault();
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

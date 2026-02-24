@@ -1,0 +1,294 @@
+{% extends "examapp/base.html" %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<section class="lux-hero">
+
+    <div class="hero-left">
+        <h1>
+            Smart <span>Education Platform</span><br>
+            For Modern Institutions
+        </h1>
+
+        <p>
+            Secure Online Exams · Smart Question Bank · Real-Time Insights · Academic Excellence
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'register' %}" class="btn-glow">Get Started</a>
+            <a href="#features" class="btn-outline">Explore Features</a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="floating-card">🎓</div>
+        <div class="floating-card">📚</div>
+        <div class="floating-card">📊</div>
+        <div class="floating-card">🏆</div>
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+<section class="lux-stats">
+    <div class="stat">
+        <h2>30K+</h2>
+        <p>Students Enrolled</p>
+    </div>
+    <div class="stat">
+        <h2>800+</h2>
+        <p>Exams Conducted</p>
+    </div>
+    <div class="stat">
+        <h2>500+</h2>
+        <p>Institutions</p>
+    </div>
+    <div class="stat">
+        <h2>Instant</h2>
+        <p>Result Processing</p>
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section id="features" class="lux-features">
+
+    <h2 class="section-title">Academic Premium Features</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-box">
+            <div class="icon3d">🔐</div>
+            <h3>Secure Exam Engine</h3>
+            <p>Advanced fullscreen protection and anti-tab exam security.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon3d">📚</div>
+            <h3>Smart Question Bank</h3>
+            <p>Create, organize and reuse thousands of categorized questions.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon3d">📊</div>
+            <h3>Performance Insights</h3>
+            <p>Detailed analytics with subject-wise and student-wise reports.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon3d">🧠</div>
+            <h3>Adaptive Testing</h3>
+            <p>Difficulty adjusts automatically based on student performance.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon3d">🏆</div>
+            <h3>Leaderboard System</h3>
+            <p>Encourage healthy academic competition and rankings.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon3d">📄</div>
+            <h3>Digital Certificates</h3>
+            <p>Generate verified academic certificates instantly.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<style>
+
+/* GLOBAL */
+body{
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top,#0f172a,#020617 70%);
+    color:white;
+}
+
+/* HERO */
+.lux-hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:120px 8%;
+    min-height:90vh;
+}
+
+.hero-left{
+    max-width:600px;
+}
+
+.hero-left h1{
+    font-size:60px;
+    font-weight:800;
+    line-height:1.2;
+}
+
+.hero-left span{
+    background:linear-gradient(90deg,#4da3ff,#9d4dff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero-left p{
+    margin-top:25px;
+    font-size:18px;
+    opacity:.8;
+}
+
+.hero-buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+}
+
+/* BUTTONS */
+.btn-glow{
+    padding:16px 50px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#4da3ff,#9d4dff);
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    box-shadow:0 0 30px rgba(157,77,255,.7);
+    transition:.3s;
+}
+
+.btn-glow:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 50px rgba(157,77,255,1);
+}
+
+.btn-outline{
+    padding:16px 50px;
+    border-radius:50px;
+    border:2px solid #9d4dff;
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.btn-outline:hover{
+    background:#9d4dff;
+}
+
+/* FLOATING ICONS */
+.hero-right{
+    display:grid;
+    grid-template-columns:repeat(2,120px);
+    gap:40px;
+}
+
+.floating-card{
+    width:120px;
+    height:120px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+/* STATS */
+.lux-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:80px 8%;
+    gap:40px;
+    text-align:center;
+}
+
+.stat{
+    background:rgba(255,255,255,.05);
+    padding:40px;
+    border-radius:25px;
+}
+
+.stat h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* FEATURES */
+.lux-features{
+    padding:120px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:46px;
+    margin-bottom:80px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:50px;
+}
+
+.feature-box{
+    background:rgba(255,255,255,.05);
+    padding:50px;
+    border-radius:30px;
+    text-align:center;
+    transition:.4s;
+}
+
+.feature-box:hover{
+    transform:translateY(-12px) scale(1.03);
+    background:rgba(157,77,255,.1);
+}
+
+.icon3d{
+    width:100px;
+    height:100px;
+    margin:0 auto 30px auto;
+    border-radius:30px;
+    background:linear-gradient(135deg,#4da3ff,#9d4dff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+    .lux-hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero-right{
+        margin-top:60px;
+    }
+    .feature-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+    .lux-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+</style>
+
+{% endblock %}
