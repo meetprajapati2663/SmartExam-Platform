@@ -1,92 +1,95 @@
 {% extends "examapp/base.html" %}
 {% block content %}
 
-<div class="premium-dashboard">
+<div class="student-container">
 
-    <h2 class="title">🎓 Student Dashboard</h2>
+<h2 class="page-heading">
+    Hello {{ user.first_name|default:user.username }}
+</h2>
 
-    <div class="dashboard-grid">
-        {% for course in courses %}
-        <div class="course-card">
-            <div class="icon3d">📘</div>
-            <h3>{{ course.title }}</h3>
-            <p>⏱ {{ course.duration }} Minutes</p>
+<div class="dashboard-grid">
+{% for course in courses %}
+<div class="course-card">
+    <div class="icon3d">📘</div>
+    <h3>{{ course.title }}</h3>
+    <p>⏱ {{ course.duration }} Minutes</p>
 
-            <div class="card-buttons">
-                <a href="{% url 'give_exam' course.id %}" class="btn-primary">
-                    🚀 Start Exam
-                </a>
-                <a href="{% url 'leaderboard' course.id %}" class="btn-secondary">
-                    🏆 View Ranking
-                </a>
-            </div>
-        </div>
-        {% endfor %}
+    <div class="card-buttons">
+        <a href="{% url 'give_exam' course.id %}" class="btn-primary">Start Exam</a>
+        <a href="{% url 'leaderboard' course.id %}" class="btn-secondary">View Ranking</a>
     </div>
+</div>
+{% endfor %}
+</div>
 
 </div>
 
 <style>
-.premium-dashboard{
-    padding:60px 8%;
-    min-height:100vh;
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-    color:white;
+.student-container{
+    padding:50px 8%;
 }
 
-.title{
-    font-size:32px;
-    margin-bottom:40px;
+.page-heading{
+    font-size:28px;
+    margin-bottom:30px;
+    font-weight:600;
 }
 
 .dashboard-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
 }
 
 .course-card{
-    background:rgba(255,255,255,0.05);
-    padding:30px;
+    background:rgba(255,255,255,0.06);
+    padding:25px;
     border-radius:20px;
     text-align:center;
     backdrop-filter:blur(12px);
     transition:.3s;
 }
 
+.course-card h3{
+    font-size:20px;
+    margin:10px 0;
+}
+
+.course-card p{
+    opacity:.8;
+    font-size:14px;
+}
+
 .course-card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-6px);
 }
 
 .icon3d{
-    width:80px;
-    height:80px;
-    margin:0 auto 20px;
-    background:linear-gradient(135deg,#4da3ff,#9d4dff);
-    border-radius:20px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:30px;
-    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+    font-size:35px;
 }
 
 .card-buttons{
     margin-top:15px;
 }
 
-.btn-primary, .btn-secondary{
+.btn-primary,.btn-secondary{
     display:inline-block;
-    padding:10px 20px;
-    border-radius:25px;
+    padding:8px 16px;
+    border-radius:20px;
     text-decoration:none;
     color:white;
+    font-size:14px;
     margin:5px;
 }
 
-.btn-primary{ background:#4da3ff; }
-.btn-secondary{ background:#9d4dff; }
+.btn-primary{ background:#3b82f6; }
+.btn-secondary{ background:#9333ea; }
 
+@media(max-width:600px){
+    .student-container{
+        padding:30px 5%;
+    }
+}
 </style>
 
 {% endblock %}

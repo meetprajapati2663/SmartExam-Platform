@@ -87,6 +87,70 @@
     padding:40px;
     border-radius:15px;
 }
+<style>
+.leaderboard-page{
+    padding:40px 8%;
+}
+
+.title{
+    margin-bottom:30px;
+}
+
+.leaderboard-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.leaderboard-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.leaderboard-row:hover{
+    transform:translateY(-5px);
+}
+
+.rank{
+    font-size:22px;
+    width:60px;
+}
+
+.student h3{
+    margin:0;
+}
+
+.student p{
+    margin:3px 0 0 0;
+    font-size:14px;
+    opacity:.8;
+}
+
+.trophy{
+    font-size:26px;
+}
+
+.empty-box{
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:15px;
+}
+
+@media(max-width:600px){
+    .leaderboard-row{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+}
+</style>
 </style>
 
 {% endblock %}

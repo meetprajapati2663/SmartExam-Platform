@@ -1,218 +1,249 @@
 {% extends "examapp/base.html" %}
 {% block content %}
 
-<div class="wrapper">
+<div class="lux-container">
 
-    <h2>Manage Questions - {{ course.title }}</h2>
+    <div class="lux-header">
+        <h1>Manage Questions</h1>
+        <p>{{ course.title }}</p>
+    </div>
 
-    <!-- SUCCESS MESSAGE -->
+    <!-- Toast Popup -->
     {% if messages %}
         {% for message in messages %}
-            <div class="success-msg">
-                {{ message }}
-            </div>
+        <div class="toast" id="toast">
+            {{ message }}
+        </div>
         {% endfor %}
     {% endif %}
 
-    {% for q in questions %}
-    <div class="card">
+    <div class="lux-grid">
+        {% for q in questions %}
+        <div class="lux-card">
 
-        <div>
-            <h4>Q{{ forloop.counter }}. {{ q.question }}</h4>
+            <div class="q-badge">
+                Q{{ forloop.counter }}
+            </div>
 
-            <p class="{% if q.correct == 1 %}correct{% endif %}">1. {{ q.option1 }}</p>
-            <p class="{% if q.correct == 2 %}correct{% endif %}">2. {{ q.option2 }}</p>
-            <p class="{% if q.correct == 3 %}correct{% endif %}">3. {{ q.option3 }}</p>
-            <p class="{% if q.correct == 4 %}correct{% endif %}">4. {{ q.option4 }}</p>
+            <h3 class="lux-question">
+                {{ q.question }}
+            </h3>
+
+            <div class="lux-options">
+
+                <div class="lux-option {% if q.correct == 1 %}correct{% endif %}">
+                    <span class="option-number">1</span>
+                    <span class="option-text">{{ q.option1 }}</span>
+                </div>
+
+                <div class="lux-option {% if q.correct == 2 %}correct{% endif %}">
+                    <span class="option-number">2</span>
+                    <span class="option-text">{{ q.option2 }}</span>
+                </div>
+
+                <div class="lux-option {% if q.correct == 3 %}correct{% endif %}">
+                    <span class="option-number">3</span>
+                    <span class="option-text">{{ q.option3 }}</span>
+                </div>
+
+                <div class="lux-option {% if q.correct == 4 %}correct{% endif %}">
+                    <span class="option-number">4</span>
+                    <span class="option-text">{{ q.option4 }}</span>
+                </div>
+
+            </div>
+
+            <div class="lux-actions">
+                <a href="{% url 'edit_question' q.id %}" class="lux-btn edit">
+                    Edit
+                </a>
+
+                <form method="POST" action="{% url 'delete_question' q.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="lux-btn delete"
+                        onclick="return confirm('Delete this question?')">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
         </div>
-
-        <div class="btns">
-            <button class="edit-btn"
-                onclick="openEditModal(
-                    {{ q.id }},
-                    `{{ q.question|escapejs }}`,
-                    `{{ q.option1|escapejs }}`,
-                    `{{ q.option2|escapejs }}`,
-                    `{{ q.option3|escapejs }}`,
-                    `{{ q.option4|escapejs }}`,
-                    {{ q.correct }}
-                )">
-                Edit
-            </button>
-
-            <!-- DELETE FORM DIRECT (NO JS BUG) -->
-            <form method="POST"
-                  action="{% url 'delete_question' q.id %}"
-                  style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="delete-btn"
-                    onclick="return confirm('Are you sure you want to delete?')">
-                    Delete
-                </button>
-            </form>
-        </div>
-
+        {% empty %}
+            <p class="empty-msg">No Questions Available</p>
+        {% endfor %}
     </div>
-    {% empty %}
-        <p>No Questions Found</p>
-    {% endfor %}
 
 </div>
-
-
-<!-- EDIT MODAL -->
-
-<div id="editModal" class="modal">
-    <div class="modal-box">
-        <span onclick="closeEditModal()" class="close">×</span>
-        <h3>Edit Question</h3>
-
-        <form id="editForm" method="POST">
-            {% csrf_token %}
-            <textarea name="question" id="question" required></textarea>
-
-            <input type="text" name="option1" id="option1" required>
-            <input type="text" name="option2" id="option2" required>
-            <input type="text" name="option3" id="option3" required>
-            <input type="text" name="option4" id="option4" required>
-
-            <input type="number" name="correct" id="correct" min="1" max="4" required>
-
-            <button class="save-btn">Update</button>
-        </form>
-    </div>
-</div>
-
-
-<script>
-function openEditModal(id, q, o1, o2, o3, o4, correct){
-    document.getElementById("editModal").style.display="flex";
-
-    document.getElementById("question").value=q;
-    document.getElementById("option1").value=o1;
-    document.getElementById("option2").value=o2;
-    document.getElementById("option3").value=o3;
-    document.getElementById("option4").value=o4;
-    document.getElementById("correct").value=correct;
-
-    document.getElementById("editForm").action=
-        "{% url 'edit_question' 0 %}".replace("0", id);
-}
-
-function closeEditModal(){
-    document.getElementById("editModal").style.display="none";
-}
-</script>
-
 
 <style>
-.wrapper{
-    width:80%;
-    margin:40px auto;
-    font-family:Arial, sans-serif;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body{
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
 }
 
-.card{
-    background:#fff;
-    padding:20px;
-    margin-bottom:20px;
-    border-radius:10px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
-}
-
-.correct{
-    color:#10b981;
-    font-weight:bold;
-}
-
-.btns{
-    margin-top:10px;
-}
-
-.edit-btn{
-    background:#3b82f6;
-    color:white;
-    border:none;
-    padding:8px 15px;
-    border-radius:6px;
-    margin-right:10px;
-}
-
-.delete-btn{
-    background:#ef4444;
-    color:white;
-    border:none;
-    padding:8px 15px;
-    border-radius:6px;
-}
-
-.modal{
-    display:none;
+/* Toast */
+.toast{
     position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.6);
-    justify-content:center;
-    align-items:center;
-}
-
-.modal-box{
-    background:white;
-    padding:30px;
-    width:400px;
+    top:30px;
+    right:30px;
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    padding:15px 25px;
     border-radius:10px;
+    color:white;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    animation:slideIn 0.5s ease;
+    z-index:999;
 }
 
-.modal-box textarea,
-.modal-box input{
-    width:100%;
-    padding:8px;
+@keyframes slideIn{
+    from{transform:translateX(100%);opacity:0;}
+    to{transform:translateX(0);opacity:1;}
+}
+
+/* Layout */
+.lux-container{
+    padding:60px 8%;
+}
+
+.lux-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.lux-header h1{
+    font-size:34px;
+    font-weight:700;
+    color:white;
+}
+
+.lux-header p{
+    color:#cbd5e1;
+}
+
+/* Grid */
+.lux-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+/* Card */
+.lux-card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-radius:18px;
+    padding:30px;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    transition:0.3s;
+    position:relative;
+}
+
+.lux-card:hover{
+    transform:translateY(-8px);
+}
+
+.q-badge{
+    position:absolute;
+    top:-15px;
+    left:-15px;
+    background:#6366f1;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+/* Question */
+.lux-question{
+    margin-top:20px;
+    font-size:17px;
+    line-height:1.6;
+}
+
+/* Options */
+.lux-options{
+    margin-top:20px;
+}
+
+.lux-option{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:12px 15px;
+    border-radius:10px;
+    background:#1e293b;
     margin-bottom:10px;
 }
 
-.save-btn{
-    background:#6366f1;
-    color:white;
-    padding:8px;
-    border:none;
-    width:100%;
-}
-
-.success-msg{
-    background:#10b981;
-    color:white;
-    padding:10px;
+.option-number{
+    background:#334155;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     border-radius:6px;
-    margin-bottom:15px;
-}
-.card {
-    background: #ffffff;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    color: #111 !important;   /* 👈 FORCE DARK TEXT */
+    font-weight:600;
 }
 
-.card h4 {
-    color: #111 !important;
-    font-weight: 600;
-    font-size: 18px;
+.option-text{
+    flex:1;
+    font-size:14px;
 }
 
-.card p {
-    color: #333 !important;
-    font-size: 15px;
-}
-.card h4 {
-    font-size: 20px;
-    color: #0f172a !important;
+.correct{
+    background:linear-gradient(90deg,#22c55e,#16a34a);
 }
 
-.correct {
-    background: #16a34a;
-    color: white !important;
-    padding: 8px;
-    border-radius: 8px;
+/* Buttons */
+.lux-actions{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
 }
+
+.lux-btn{
+    padding:8px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.edit{
+    background:#3b82f6;
+    color:white;
+}
+
+.delete{
+    background:#ef4444;
+    color:white;
+}
+
+.empty-msg{
+    text-align:center;
+    color:white;
+}
+
 </style>
+
+<script>
+setTimeout(()=>{
+    const toast=document.getElementById("toast");
+    if(toast){
+        toast.style.opacity="0";
+        setTimeout(()=>toast.remove(),500);
+    }
+},3000);
+</script>
 
 {% endblock %}

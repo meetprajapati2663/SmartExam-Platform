@@ -467,25 +467,32 @@ def manage_questions(request, course_id):
         "course": course,
         "questions": questions
     })
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib import messages
 
 
-@login_required
-def edit_question(request, question_id):
-    question_obj = get_object_or_404(Question, id=question_id)
+def edit_question(request, pk):
+    question = get_object_or_404(Question, pk=pk)
 
     if request.method == "POST":
-        question_obj.question = request.POST.get("question")
-        question_obj.option1 = request.POST.get("option1")
-        question_obj.option2 = request.POST.get("option2")
-        question_obj.option3 = request.POST.get("option3")
-        question_obj.option4 = request.POST.get("option4")
-        question_obj.correct = request.POST.get("correct")
-        question_obj.save()
 
-        messages.success(request, "Question updated successfully!")
+        question.question = request.POST.get("question")
+        question.option1 = request.POST.get("option1")
+        question.option2 = request.POST.get("option2")
+        question.option3 = request.POST.get("option3")
+        question.option4 = request.POST.get("option4")
 
-    return redirect("manage_questions", course_id=question_obj.course.id)
+        correct_value = request.POST.get("correct")
 
+        if correct_value:   # VERY IMPORTANT
+            question.correct = int(correct_value)
+
+        question.save()
+        messages.success(request, "Question Updated Successfully!")
+
+        return redirect("manage_questions", question.course.id)
+
+    return render(request, "examapp/edit_question.html", {"question": question})
 
 @login_required
 def delete_question(request, question_id):

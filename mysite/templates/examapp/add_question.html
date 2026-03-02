@@ -1,67 +1,178 @@
 {% extends "examapp/base.html" %}
 {% block content %}
 
-<div class="page-wrapper">
+<div class="form-wrapper">
 
-    <div class="form-container large">
+    <div class="form-card">
+        <h2 class="form-title">Add New Question</h2>
 
-        <div class="form-header">
-            <h2>📝 Add Question</h2>
-            <p>Add MCQ question for selected course</p>
-        </div>
-
-        <form method="POST" class="premium-form">
+        <form method="POST" class="modern-form">
             {% csrf_token %}
 
-            <div class="form-group">
+            <div class="input-group">
                 <label>Select Course</label>
-                <select name="course">
+                <select name="course" required>
+                    <option value="">-- Choose Course --</option>
                     {% for c in courses %}
                     <option value="{{ c.id }}">{{ c.title }}</option>
                     {% endfor %}
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label>Question</label>
-                <textarea name="question" rows="3" required></textarea>
+                <textarea name="question"
+                          placeholder="Enter your question clearly..."
+                          required></textarea>
             </div>
 
-            <div class="option-grid">
-
-                <div class="form-group">
+            <div class="grid-2">
+                <div class="input-group">
                     <label>Option 1</label>
-                    <input type="text" name="option1" required>
+                    <input type="text" name="option1" placeholder="First option" required>
                 </div>
 
-                <div class="form-group">
+                <div class="input-group">
                     <label>Option 2</label>
-                    <input type="text" name="option2" required>
+                    <input type="text" name="option2" placeholder="Second option" required>
                 </div>
 
-                <div class="form-group">
+                <div class="input-group">
                     <label>Option 3</label>
-                    <input type="text" name="option3" required>
+                    <input type="text" name="option3" placeholder="Third option" required>
                 </div>
 
-                <div class="form-group">
+                <div class="input-group">
                     <label>Option 4</label>
-                    <input type="text" name="option4" required>
+                    <input type="text" name="option4" placeholder="Fourth option" required>
                 </div>
-
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label>Correct Option (1-4)</label>
-                <input type="number" name="correct" min="1" max="4" required>
+                <input type="number" name="correct"
+                       min="1" max="4"
+                       placeholder="Enter correct option number"
+                       required>
             </div>
 
-            <button type="submit" class="btn-primary">Add Question</button>
-
+            <button type="submit" class="primary-btn">
+                Add Question
+            </button>
         </form>
-
     </div>
 
 </div>
+
+<style>
+
+.form-wrapper{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 5%;
+}
+
+.form-card{
+    width:100%;
+    max-width:850px;
+    background:#111827;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.form-title{
+    font-size:26px;
+    margin-bottom:30px;
+    font-weight:600;
+    color:#ffffff;
+}
+
+.modern-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    margin-bottom:6px;
+    font-size:14px;
+    color:#e5e7eb;
+    font-weight:500;
+}
+
+input, textarea, select{
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #374151;
+    background:#1f2937;
+    color:#ffffff;
+    font-size:14px;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#9ca3af;
+}
+
+textarea{
+    min-height:100px;
+    resize:none;
+}
+
+select option{
+    background:#1f2937;
+    color:#ffffff;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 0 2px rgba(59,130,246,0.3);
+}
+
+.primary-btn{
+    margin-top:10px;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    background:#3b82f6;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+    .grid-2{
+        grid-template-columns:1fr;
+    }
+
+    .form-card{
+        padding:25px;
+    }
+}
+
+</style>
 
 {% endblock %}

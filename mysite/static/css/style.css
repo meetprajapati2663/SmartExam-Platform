@@ -2088,84 +2088,381 @@ body{
         grid-template-columns:1fr;
     }
 }
-.manage-container{
-    width:90%;
-    max-width:1000px;
-    margin:auto;
-    padding:60px 0;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
 
-.manage-header{
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#f1f5f9;
+}
+
+/* ===== NAVBAR ===== */
+
+.premium-navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:#0f172a;
+    padding:15px 8%;
+    z-index:999;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.nav-container{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:40px;
-    color:white;
 }
 
-.q-badge{
-    background:linear-gradient(90deg,#9333ea,#3b82f6);
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    font-weight:700;
+    color:#4da3ff;
+    text-decoration:none;
+}
+
+.nav-right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.welcome-text{
+    font-size:14px;
+    opacity:.8;
+}
+
+.nav-btn{
     padding:8px 18px;
-    border-radius:20px;
-    font-size:13px;
-}
-
-/* ===== CARD ===== */
-.modern-card{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:20px 25px;
-    margin-bottom:20px;
-    border-radius:18px;
-    background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,0.1);
-    transition:0.3s;
+    border-radius:25px;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
     color:white;
 }
 
-.modern-card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+.glass{
+    background:rgba(255,255,255,0.08);
 }
 
-/* Question Number */
-.q-number{
-    font-weight:bold;
-    font-size:18px;
-    color:#3b82f6;
-    margin-right:15px;
+.primary{
+    background:#4da3ff;
 }
 
-/* Question Text */
-.q-content{
-    flex:1;
-    font-size:15px;
-}
-
-/* Buttons */
-.q-actions button{
-    padding:7px 14px;
-    border:none;
-    border-radius:20px;
-    cursor:pointer;
-    margin-left:8px;
-    color:white;
-}
-
-.edit-btn{
-    background:#3b82f6;
-}
-
-.delete-btn{
+.danger{
     background:#ef4444;
 }
 
-.empty-box{
-    text-align:center;
-    padding:60px;
+/* ===== MAIN WRAPPER ===== */
+
+.main-wrapper{
+    padding-top:100px;
+    min-height:100vh;
+}
+
+/* ===== CARDS ===== */
+
+.card{
     background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+/* ===== FOOTER ===== */
+
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#0f172a;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== GRID ===== */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn{
+    display:inline-block;
+    padding:8px 16px;
     border-radius:20px;
-    color:#aaa;
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+}
+
+.blue{ background:#3b82f6; }
+.purple{ background:#9333ea; }
+.orange{ background:#f59e0b; }
+.green{ background:#10b981; }
+.red{ background:#ef4444; }
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+    .nav-container{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+/* ===============================
+   PROFILE PAGE PREMIUM CSS
+================================= */
+
+.profile-container{
+    max-width:480px;
+    margin:40px auto;
+    background:linear-gradient(145deg,#0f172a,#111827);
+    padding:30px 25px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+    color:#fff;
+    transition:0.3s ease;
+}
+
+.profile-container h2{
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+/* ===============================
+   AVATAR SECTION
+================================= */
+
+.avatar-section{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile-avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #4da3ff;
+    box-shadow:0 10px 30px rgba(77,163,255,0.4);
+    transition:0.3s;
+}
+
+.profile-avatar:hover{
+    transform:scale(1.05);
+}
+
+/* ===============================
+   USER INFO BOX
+================================= */
+
+.profile-info{
+    background:#1e293b;
+    padding:15px;
+    border-radius:12px;
+    font-size:14px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.profile-info p{
+    margin:6px 0;
+}
+
+/* ===============================
+   FORM STYLING
+================================= */
+
+.profile-container form{
+    margin-top:10px;
+}
+
+.profile-container label{
+    font-size:13px;
+    margin-top:12px;
+    display:block;
+    color:#cbd5e1;
+}
+
+.profile-container input{
+    width:100%;
+    padding:12px 14px;
+    margin-top:6px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:#0b1120;
+    color:#fff;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.profile-container input:focus{
+    border-color:#4da3ff;
+    box-shadow:0 0 0 2px rgba(77,163,255,0.2);
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+
+.profile-container button{
+    width:100%;
+    padding:12px;
+    margin-top:18px;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.profile-container button[type="submit"]{
+    background:#4da3ff;
+    color:#fff;
+}
+
+.profile-container button[type="submit"]:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+.password-btn{
+    background:#f59e0b;
+    color:#fff;
+}
+
+.password-btn:hover{
+    background:#d97706;
+    transform:translateY(-2px);
+}
+
+/* ===============================
+   PASSWORD MODAL
+================================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(6px);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    padding:20px;
+}
+
+.modal-content{
+    background:#0f172a;
+    width:100%;
+    max-width:400px;
+    padding:25px 20px;
+    border-radius:18px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+    position:relative;
+    animation:fadeIn .3s ease;
+}
+
+.modal-content h3{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.password-field{
+    position:relative;
+    margin-bottom:14px;
+}
+
+.password-field input{
+    width:100%;
+    padding:12px 40px 12px 12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:#1e293b;
+    color:#fff;
+}
+
+.eye{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+}
+
+.modal-content button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#4da3ff;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.modal-content button:hover{
+    background:#2563eb;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* ===============================
+   ANIMATION
+================================= */
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media(max-width:480px){
+
+    .profile-container{
+        margin:20px 15px;
+        padding:20px 15px;
+    }
+
+    .profile-avatar{
+        width:110px;
+        height:110px;
+    }
+
+    .modal-content{
+        padding:20px 15px;
+    }
+
 }

@@ -1,51 +1,136 @@
 {% extends "examapp/base.html" %}
 {% block content %}
 
-<div class="page-wrapper">
-    <div class="glass-card">
+<div class="edit-wrapper">
 
-        <h2 class="form-title">✏ Edit Question</h2>
+    <div class="edit-glass">
 
+        <h2>🛠 Edit Question</h2>
+
+        <!-- OLD QUESTION PREVIEW -->
+        <div class="preview-box">
+            <h4>Current Question</h4>
+            <p>{{ question.question }}</p>
+
+            <ul>
+                <li class="{% if question.correct == 1 %}correct{% endif %}">
+                    ① {{ question.option1 }}
+                </li>
+                <li class="{% if question.correct == 2 %}correct{% endif %}">
+                    ② {{ question.option2 }}
+                </li>
+                <li class="{% if question.correct == 3 %}correct{% endif %}">
+                    ③ {{ question.option3 }}
+                </li>
+                <li class="{% if question.correct == 4 %}correct{% endif %}">
+                    ④ {{ question.option4 }}
+                </li>
+            </ul>
+        </div>
+
+        <!-- EDIT FORM -->
         <form method="POST">
             {% csrf_token %}
 
-            <div class="form-group">
-                <label>Question</label>
-                <input type="text" name="text" value="{{ question.text }}" required>
+            <textarea name="question" required>{{ question.question }}</textarea>
+
+            <input type="text" name="option1" value="{{ question.option1 }}" required>
+            <input type="text" name="option2" value="{{ question.option2 }}" required>
+            <input type="text" name="option3" value="{{ question.option3 }}" required>
+            <input type="text" name="option4" value="{{ question.option4 }}" required>
+
+            <div class="radio-group">
+                <label><input type="radio" name="correct" value="1" {% if question.correct == 1 %}checked{% endif %}> 1</label>
+                <label><input type="radio" name="correct" value="2" {% if question.correct == 2 %}checked{% endif %}> 2</label>
+                <label><input type="radio" name="correct" value="3" {% if question.correct == 3 %}checked{% endif %}> 3</label>
+                <label><input type="radio" name="correct" value="4" {% if question.correct == 4 %}checked{% endif %}> 4</label>
             </div>
 
-            <div class="form-group">
-                <label>Option 1</label>
-                <input type="text" name="option1" value="{{ question.option1 }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Option 2</label>
-                <input type="text" name="option2" value="{{ question.option2 }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Option 3</label>
-                <input type="text" name="option3" value="{{ question.option3 }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Option 4</label>
-                <input type="text" name="option4" value="{{ question.option4 }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Correct Answer</label>
-                <input type="text" name="correct_answer" value="{{ question.correct_answer }}" required>
-            </div>
-
-            <button type="submit" class="primary-btn">
-                💾 Update Question
-            </button>
+            <button type="submit">Update Question</button>
 
         </form>
 
     </div>
+
 </div>
+
+<style>
+
+.edit-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    font-family:'Poppins',sans-serif;
+}
+
+.edit-glass{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:40px;
+    color:white;
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+}
+
+.preview-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.preview-box ul{
+    list-style:none;
+    padding:0;
+}
+
+.preview-box li{
+    padding:5px 0;
+}
+
+textarea,
+input{
+    width:100%;
+    margin-bottom:15px;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#1e293b;
+    color:white;
+}
+
+.radio-group{
+    display:flex;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(90deg,#3b82f6,#9333ea);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.correct{
+    color:#22c55e;
+    font-weight:600;
+}
+
+</style>
 
 {% endblock %}

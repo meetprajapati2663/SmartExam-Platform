@@ -22,11 +22,14 @@ urlpatterns = [
     # EDIT COURSE
     path('edit-course/<int:course_id>/', views.edit_course, name='edit_course'),
 
-    # MANAGE QUESTIONS (Course wise)
+    # MANAGE QUESTIONS
     path('manage-questions/<int:course_id>/', views.manage_questions, name='manage_questions'),
 
-    # EDIT SINGLE QUESTION
-    path('edit-question/<int:question_id>/', views.edit_question, name='edit_question'),
+    # EDIT QUESTION
+   path('edit-question/<int:pk>/', views.edit_question, name='edit_question'),
+
+    # DELETE QUESTION
+    path('deleten/<int:question_id>/', views.delete_question, name='delete_question'),
 
     # EXAM
     path('exam/<int:id>/', views.give_exam, name='give_exam'),
@@ -42,8 +45,4 @@ urlpatterns = [
     # PROFILE
     path('profile/', views.profile_page, name='profile'),
     path('change-password/', views.change_password, name='change_password'),
-
-    path("manage-questions/<int:course_id>/", views.manage_questions, name="manage_questions"),
-    path("edit-question/<int:question_id>/", views.edit_question, name="edit_question"),
-    path("delete-question/<int:question_id>/", views.delete_question, name="delete_question"),
 ]

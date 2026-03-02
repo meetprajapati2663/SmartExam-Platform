@@ -1,41 +1,31 @@
 {% extends "examapp/base.html" %}
 {% block content %}
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-<div class="lux-bg"></div>
-
-<div class="exam-container">
+<div class="exam-wrapper">
 
     <!-- START SCREEN -->
-    <div id="startScreen" class="start-screen">
-        <div class="start-card">
-            <h2>Ready to Begin Your Examination?</h2>
-            <p>Please ensure you are in a quiet environment.</p>
-            <button id="startExamBtn" class="start-btn">Start Exam</button>
+    <div id="startScreen" class="screen start-screen">
+        <div class="card">
+            <h1>🚀 Ready for Exam?</h1>
+            <p>Click below to begin your test.</p>
+            <button id="startBtn" class="primary-btn">Start Exam</button>
         </div>
     </div>
 
+    <!-- COUNTDOWN SCREEN -->
+    <div id="countdownScreen" class="screen countdown-screen">
+        <h1 id="countNum">3</h1>
+    </div>
+
     <!-- EXAM CONTENT -->
-    <div id="examContent" style="display:none;">
+    <div id="examContent" class="exam-content">
 
-        <div class="header-row">
-            <h2>
-                Best of Luck,
-                <span class="student-name">{{ full_name }}</span>
-            </h2>
-        </div>
+        <!-- TOP BAR -->
+        <div class="exam-topbar">
+            <h2>🎯 Good Luck, {{ full_name }}</h2>
 
-        <!-- PREMIUM TIMER -->
-        <div class="premium-timer">
-            <div class="timer-circle">
-                <svg>
-                    <circle cx="60" cy="60" r="54"></circle>
-                    <circle cx="60" cy="60" r="54" id="progressCircle"></circle>
-                </svg>
-                <div class="timer-text">
-                    <span id="timeText">00:00</span>
-                </div>
+            <div class="timer-box" id="timerBox">
+                ⏳ <span id="clock">00:00</span>
             </div>
         </div>
 
@@ -48,328 +38,204 @@
                     Q{{ forloop.counter }}. {{ q.question }}
                 </p>
 
-                <div class="options">
-                    <label>
-                        <input type="radio" name="{{ q.id }}" value="1">
-                        <span>{{ q.option1 }}</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="{{ q.id }}" value="2">
-                        <span>{{ q.option2 }}</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="{{ q.id }}" value="3">
-                        <span>{{ q.option3 }}</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="{{ q.id }}" value="4">
-                        <span>{{ q.option4 }}</span>
-                    </label>
-                </div>
+                <label><input type="radio" name="{{ q.id }}" value="1"> {{ q.option1 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="2"> {{ q.option2 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="3"> {{ q.option3 }}</label>
+                <label><input type="radio" name="{{ q.id }}" value="4"> {{ q.option4 }}</label>
             </div>
             {% endfor %}
 
-            <div style="text-align:center;">
-                <button type="submit" class="submit-btn">
-                    Submit Exam
-                </button>
+            <div class="submit-area">
+                <button type="submit" class="primary-btn">Submit Exam</button>
             </div>
         </form>
-
     </div>
+
 </div>
 
-
 <style>
-
-/* BACKGROUND */
 body{
     margin:0;
-    font-family:'Poppins',sans-serif;
-    background:#0b1120;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
     color:white;
-    overflow-x:hidden;
 }
 
-.lux-bg{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
-    background-size:300% 300%;
-    animation:bgMove 15s ease infinite;
-    z-index:-1;
-}
-
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
-
-/* CONTAINER */
-.exam-container{
-    padding:60px 8%;
-}
-
-/* START SCREEN */
-.start-screen{
+/* SCREENS */
+.screen{
+    height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    height:80vh;
 }
-
-.start-card{
-    background:rgba(255,255,255,0.05);
-    padding:60px;
-    border-radius:25px;
+.start-screen .card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
     text-align:center;
-    backdrop-filter:blur(20px);
-    box-shadow:0 20px 50px rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
 }
 
-.start-btn{
-    margin-top:30px;
-    padding:18px 60px;
-    font-size:18px;
-    border:none;
-    border-radius:50px;
-    background:linear-gradient(135deg,#4da3ff,#9d4dff);
-    color:white;
-    cursor:pointer;
-    font-weight:600;
-    box-shadow:0 10px 0 #6b21a8;
-    transition:.2s;
+/* COUNTDOWN */
+.countdown-screen{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:none;
+    z-index:999;
+}
+.countdown-screen h1{
+    font-size:120px;
 }
 
-.start-btn:active{
-    transform:translateY(6px);
-    box-shadow:0 4px 0 #6b21a8;
+/* EXAM CONTENT */
+.exam-content{
+    display:none;
+    padding:40px;
 }
 
-/* HEADER */
-.header-row{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.student-name{
-    color:#4da3ff;
-    font-weight:700;
+/* TOP BAR */
+.exam-topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
 }
 
 /* TIMER */
-.premium-timer{
-    display:flex;
-    justify-content:center;
-    margin:30px 0;
-}
-
-.timer-circle{
-    position:relative;
-    width:120px;
-    height:120px;
-}
-
-.timer-circle svg{
-    width:120px;
-    height:120px;
-    transform:rotate(-90deg);
-}
-
-.timer-circle circle{
-    fill:none;
-    stroke-width:8;
-    stroke-linecap:round;
-}
-
-.timer-circle circle:first-child{
-    stroke:rgba(255,255,255,0.1);
-}
-
-#progressCircle{
-    stroke:#4da3ff;
-    stroke-dasharray:339;
-    filter:drop-shadow(0 0 10px #4da3ff);
-}
-
-.timer-text{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    font-weight:700;
+.timer-box{
+    background:#111;
+    padding:10px 25px;
+    border-radius:30px;
     font-size:18px;
+    font-weight:bold;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+.timer-danger{
+    background:#ff3b3b;
+    animation:pulse 1s infinite;
+}
+@keyframes pulse{
+    0%{box-shadow:0 0 5px red;}
+    50%{box-shadow:0 0 20px red;}
+    100%{box-shadow:0 0 5px red;}
 }
 
-/* QUESTION CARD */
+/* QUESTIONS */
 .question-card{
-    background:rgba(255,255,255,0.05);
-    padding:25px;
-    margin-bottom:25px;
-    border-radius:20px;
-    backdrop-filter:blur(15px);
-    box-shadow:0 15px 40px rgba(0,0,0,.5);
-    transition:.3s;
+    background:rgba(255,255,255,0.07);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
 }
-
-.question-card:hover{
-    transform:translateY(-5px);
-}
-
 .question-title{
-    font-weight:600;
-    margin-bottom:15px;
-}
-
-/* OPTIONS */
-.options label{
-    display:block;
-    padding:12px 18px;
     margin-bottom:10px;
-    border-radius:12px;
-    cursor:pointer;
-    transition:.3s;
-    background:rgba(255,255,255,0.04);
-}
-
-.options input{
-    display:none;
-}
-
-.options input:checked + span{
-    color:#4da3ff;
     font-weight:600;
 }
-
-.options label:hover{
-    background:rgba(157,77,255,0.15);
+.question-card label{
+    display:block;
+    margin:8px 0;
+    cursor:pointer;
 }
 
-/* SUBMIT BUTTON */
-.submit-btn{
-    margin-top:30px;
-    padding:16px 50px;
-    border-radius:50px;
+/* BUTTON */
+.primary-btn{
+    padding:12px 35px;
     border:none;
-    background:linear-gradient(135deg,#4da3ff,#9d4dff);
+    border-radius:30px;
+    background:#4da3ff;
     color:white;
-    font-weight:600;
+    font-size:16px;
     cursor:pointer;
-    box-shadow:0 10px 0 #6b21a8;
-    transition:.2s;
+}
+.primary-btn:hover{
+    background:#3c8ce7;
 }
 
-.submit-btn:active{
-    transform:translateY(6px);
-    box-shadow:0 4px 0 #6b21a8;
+.submit-area{
+    text-align:center;
+    margin-top:30px;
 }
 
+/* RESPONSIVE */
+@media(max-width:768px){
+    .exam-topbar{
+        flex-direction:column;
+        gap:15px;
+    }
+}
 </style>
 
 <script>
+document.addEventListener("DOMContentLoaded",function(){
 
-/* ======= YOUR ORIGINAL JS (UNCHANGED LOGIC) ======= */
+const startBtn=document.getElementById("startBtn");
+const startScreen=document.getElementById("startScreen");
+const countdownScreen=document.getElementById("countdownScreen");
+const examContent=document.getElementById("examContent");
+const countNum=document.getElementById("countNum");
+const clock=document.getElementById("clock");
+const timerBox=document.getElementById("timerBox");
+const form=document.getElementById("examForm");
 
-document.addEventListener("DOMContentLoaded", function(){
+let totalTime={{ course.duration }}*60;
+let timer;
 
-    const startBtn = document.getElementById("startExamBtn");
-    const startScreen = document.getElementById("startScreen");
-    const examContent = document.getElementById("examContent");
-    const form = document.getElementById("examForm");
-    const progressCircle = document.getElementById("progressCircle");
-    const timeText = document.getElementById("timeText");
+/* START */
+startBtn.addEventListener("click",function(){
+    startScreen.style.display="none";
+    countdownScreen.style.display="flex";
 
-    let totalDuration = {{ course.duration }} * 60;
-    let totalTime = totalDuration;
-    let tabSwitchCount = 0;
-    let countdown;
-    const circumference = 339;
+    let count=3;
+    countNum.innerText=count;
 
-    let audioCtx;
+    const interval=setInterval(()=>{
+        count--;
+        if(count>0){
+            countNum.innerText=count;
+        }else{
+            clearInterval(interval);
+            countdownScreen.style.display="none";
+            examContent.style.display="block";
+            startTimer();
+        }
+    },1000);
+});
 
-    function initAudio(){
-        if(!audioCtx){
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+/* TIMER */
+function startTimer(){
+    timer=setInterval(()=>{
+        let m=Math.floor(totalTime/60);
+        let s=totalTime%60;
+
+        clock.innerText=
+            (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+
+        if(totalTime<=10){
+            timerBox.classList.add("timer-danger");
+        }
+
+        totalTime--;
+
+        if(totalTime<0){
+            clearInterval(timer);
+            alert("Time Over");
+            form.submit();
+        }
+    },1000);
+}
+
+/* VALIDATION */
+form.addEventListener("submit",function(e){
+    const questions=document.querySelectorAll(".question-card");
+    for(let q of questions){
+        if(!q.querySelector("input:checked")){
+            alert("All questions compulsory!");
+            e.preventDefault();
+            return false;
         }
     }
-
-    function playStartBell(){
-        initAudio();
-        for(let i=0;i<3;i++){
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type="square";
-            osc.frequency.value=900;
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(audioCtx.currentTime + i*0.2);
-            osc.stop(audioCtx.currentTime + i*0.2 + 0.15);
-        }
-    }
-
-    function playEndBell(){
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type="sine";
-        osc.frequency.value=300;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1);
-    }
-
-    function playBeep(){
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type="triangle";
-        osc.frequency.value=700;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.15);
-    }
-
-    startBtn.addEventListener("click", function(){
-        initAudio();
-        playStartBell();
-        startScreen.style.display="none";
-        examContent.style.display="block";
-        document.documentElement.requestFullscreen().catch(()=>{});
-        startTimer();
-    });
-
-    function startTimer(){
-        countdown = setInterval(function(){
-
-            let minutes = Math.floor(totalTime/60);
-            let seconds = totalTime%60;
-
-            timeText.innerHTML =
-                minutes + ":" + (seconds<10?"0":"") + seconds;
-
-            let progress = totalTime/totalDuration;
-            progressCircle.style.strokeDashoffset =
-                circumference - (progress*circumference);
-
-            if(totalTime <= 10 && totalTime > 0){
-                playBeep();
-            }
-
-            totalTime--;
-
-            if(totalTime < 0){
-                clearInterval(countdown);
-                playEndBell();
-                alert("Time Over! Exam Submitted.");
-                form.submit();
-            }
-
-        },1000);
-    }
+});
 
 });
 </script>

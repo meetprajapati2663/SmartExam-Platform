@@ -26,10 +26,10 @@
         {% csrf_token %}
 
         <label>First Name</label>
-        <input type="text" name="first_name" value="{{ user.first_name }}" placeholder="Enter first name">
+        <input type="text" name="first_name" value="{{ user.first_name }}">
 
         <label>Last Name</label>
-        <input type="text" name="last_name" value="{{ user.last_name }}" placeholder="Enter last name">
+        <input type="text" name="last_name" value="{{ user.last_name }}">
 
         <label>Profile Photo</label>
         <input type="file" name="photo">
@@ -37,7 +37,10 @@
         <button type="submit">💾 Update Profile</button>
     </form>
 
-    <button class="password-btn" onclick="openModal()">🔐 Change Password</button>
+    <!-- CHANGE PASSWORD BUTTON -->
+    <button type="button" class="password-btn" onclick="openModal()">
+        🔐 Change Password
+    </button>
 
 </div>
 
@@ -70,141 +73,5 @@
         <span class="close" onclick="closeModal()">×</span>
     </div>
 </div>
-
-<style>
-.profile-container {
-    max-width:440px;
-    margin:25px auto;
-    background:#0f172a;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 15px rgba(0,0,0,0.6);
-}
-
-.profile-container h2 {
-    text-align:center;
-    margin-bottom:15px;
-}
-
-.avatar-section {
-    text-align:center;
-}
-
-.profile-avatar {
-    width:140px;
-    height:140px;
-    border-radius:50%;
-    object-fit:cover;
-    border:4px solid #4da3ff;
-    margin:15px auto;
-    display:block;
-}
-
-.profile-info {
-    margin-bottom:15px;
-    padding:12px;
-    background:#1e293b;
-    border-radius:10px;
-    font-size:14px;
-}
-
-label {
-    font-size:13px;
-    display:block;
-    margin-top:10px;
-}
-
-input, button {
-    width:100%;
-    margin:8px 0;
-    padding:10px;
-    border-radius:8px;
-    border:none;
-}
-
-input {
-    background:#020617;
-    color:white;
-}
-
-button {
-    background:#4da3ff;
-    color:white;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover {
-    opacity:.9;
-}
-
-.password-btn {
-    background:#ff9800;
-}
-
-/* Password eye */
-.password-field {
-    position:relative;
-}
-
-.password-field input {
-    padding-right:40px;
-}
-
-.eye {
-    position:absolute;
-    right:12px;
-    top:10px;
-    cursor:pointer;
-}
-
-/* Modal */
-.modal {
-    display:none;
-    position:fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background:rgba(0,0,0,0.6);
-    z-index:2000;
-}
-
-.modal-content {
-    background:white;
-    padding:20px;
-    width:320px;
-    margin:10% auto;
-    border-radius:12px;
-    position:relative;
-    color:black;
-}
-
-.modal-content h3 {
-    margin-bottom:15px;
-}
-
-.close {
-    position:absolute;
-    right:12px;
-    top:5px;
-    cursor:pointer;
-    font-size:22px;
-}
-</style>
-
-<script>
-function openModal(){
-    document.getElementById("passwordModal").style.display="block";
-}
-
-function closeModal(){
-    document.getElementById("passwordModal").style.display="none";
-}
-
-function togglePassword(fieldId){
-    const field = document.getElementById(fieldId);
-    field.type = field.type === "password" ? "text" : "password";
-}
-</script>
 
 {% endblock %}
